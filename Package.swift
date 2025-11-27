@@ -1,23 +1,29 @@
-// swift-tools-version: 6.2
-// The swift-tools-version declares the minimum version of Swift required to build this package.
-
+// swift-tools-version:6.0
 import PackageDescription
 
 let package = Package(
     name: "FerreroServer",
-    products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "FerreroServer",
-            targets: ["FerreroServer"]
-        ),
+    platforms: [
+        .macOS(.v13)
+    ],
+    dependencies: [
+        // 💧 Vapor
+        .package(url: "https://github.com/vapor/vapor.git", from: "4.115.0"),
+        // 🖼 SwiftGD для постобработки картинок
+        .package(url: "https://github.com/twostraws/SwiftGD", from: "2.4.0"),
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
-        .target(
-            name: "FerreroServer"
-        ),
-
+        .executableTarget(
+            name: "FerreroServer",
+            dependencies: [
+                .product(name: "Vapor", package: "vapor"),
+                .product(name: "SwiftGD", package: "SwiftGD"),
+            ],
+            swiftSettings: swiftSettings
+        )
     ]
 )
+
+var swiftSettings: [SwiftSetting] { [
+    .enableUpcomingFeature("ExistentialAny"),
+] }
